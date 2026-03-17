@@ -19,9 +19,7 @@
         </nav>
     </header>
 
-    <main style="position: relative; z-index: 1;">
-        <!-- Background Image -->
-        <div style="background: url('https://www.agewellfoundation.org/wp-content/uploads/2016/02/Agewell_Slide1.jpg') no-repeat center center; background-size: contain; opacity: 0.7; position: absolute; top: -15%; left: 0; width: 100%; height: 100%; z-index: -1;"></div>
+    <main>
 
         <section id="home" class="hero">
             <div class="hero-content">
@@ -31,37 +29,75 @@
             </div>
         </section>
 
-        <section id="about" class="about">
-            <h2>About Our Mission</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Since 1990, we've provided comprehensive care and support to elderly individuals in need. Our facility offers 24/7 medical care, engaging activities, and a warm community environment.</p>
-                </div>
-                <div class="testimonials">
-                    <div class="testimonial">
-                        <p>"The care and attention here has transformed my life. I've found a new family."</p>
-                        <cite>- Mary Johnson, Resident</cite>
+        <section id="about" class="about fade-in">
+            <div class="container">
+                <h2 class="section-title">About Our Mission</h2>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>25+ Years of Care</h3>
+                        <p>Since 1990, providing comprehensive support to elderly in need with 24/7 medical care.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <blockquote>
+                            <p>"The care here has transformed my life. I've found a new family."</p>
+                            <cite>- Mary Johnson, Resident</cite>
+                        </blockquote>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="contact">
-            <h2>Contact Us</h2>
-            <div class="contact-info">
-                <p>Email: contact@supportourelders.org</p>
-                <p>Phone: (555) 123-4567</p>
-                <div class="social-links">
-                    <a href="#" class="social-link">Facebook</a>
-                    <a href="#" class="social-link">Twitter</a>
-                    <a href="#" class="social-link">Instagram</a>
+        <section id="contact" class="contact fade-in">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h3>Email</h3>
+                        <p>contact@supportourelders.org</p>
+                    </div>
+                    <div class="contact-item">
+                        <h3>Phone</h3>
+                        <p>(555) 123-4567</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-btn" aria-label="Facebook"><span>📘</span> Facebook</a>
+                        <a href="#" class="social-btn" aria-label="Twitter"><span>🐦</span> Twitter</a>
+                        <a href="#" class="social-btn" aria-label="Instagram"><span>📷</span> Instagram</a>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 Support Our Elders. All rights reserved.</p>
+    <footer class="fade-in">
+        <div class="container">
+            <p>&copy; 2025 Support Our Elders. All rights reserved. | Made with ❤️ for our elders</p>
+        </div>
     </footer>
+    <script>
+        // Simple scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Mobile nav toggle (if needed)
+        const hamburger = document.querySelector('.hamburger');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.toggle('active');
+            });
+        }
+    </script>
 </body>
 </html>

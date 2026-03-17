@@ -7,8 +7,11 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="form-container">
-        <h2>Make a Donation</h2>
+    <div class="form-container fade-in">
+        <div class="form-header">
+            <h2>Make a Generous Donation</h2>
+            <p class="form-subtitle">Your support brings hope and dignity to our elders</p>
+        </div>
         <form id="donationForm" action="/api/donations" method="POST">
             <div class="form-group">
                 <label for="fullName">Full Name *</label>
@@ -28,14 +31,18 @@
             </div>
 
             <div class="form-group">
-                <label for="amount">Donation Amount *</label>
-                <select id="amount" name="amount" required>
-                    <option value="25">$25</option>
-                    <option value="50">$50</option>
-                    <option value="100">$100</option>
-                    <option value="custom">Custom Amount</option>
-                </select>
-                <input type="number" id="customAmount" name="customAmount" class="hidden">
+                <label for="amountRange">Donation Amount *</label>
+                <div class="amount-selector">
+                    <select id="amount" name="amount" class="amount-select">
+                        <option value="25">$25</option>
+                        <option value="50">$50</option>
+                        <option value="100">$100</option>
+                        <option value="custom">Custom Amount</option>
+                    </select>
+                    <input type="range" id="amountRange" name="amountRange" min="10" max="1000" value="50" class="amount-slider hidden">
+                    <div class="amount-display">$<span id="amountValue">50</span></div>
+                    <input type="hidden" id="finalAmount" name="amount" value="50">
+                </div>
             </div>
 
             <div class="form-group">
@@ -85,7 +92,12 @@
                 </select>
             </div>
 
-            <button type="submit" class="submit-btn">Submit Donation</button>
+            <div class="form-actions">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Submit Donation</span>
+                    <span class="btn-loading hidden">Processing...</span>
+                </button>
+            </div>
         </form>
     </div>
     <script src="form.js"></script>

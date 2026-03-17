@@ -7,12 +7,23 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="admin-container">
-        <h1>Donation Management</h1>
+    <div class="admin-container fade-in">
+        <header class="admin-header">
+            <h1>💰 Donation Management Dashboard</h1>
+            <p class="admin-subtitle">Manage and track all donations efficiently</p>
+        </header>
         
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Search donations...">
-            <button onclick="searchDonations()">Search</button>
+        <div class="admin-controls">
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search donations by name, email...">
+                <button class="search-btn" onclick="searchDonations()">
+                    <span>Search</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="refresh-btn" onclick="loadDonations()">⟳ Refresh</button>
         </div>
 
         <table id="donationsTable">
@@ -51,8 +62,10 @@
                         <label for="editPhone">Phone</label>
                         <input type="tel" id="editPhone" required>
                     </div>
-                    <button type="submit">Update</button>
-                    <button type="button" onclick="closeModal()">Cancel</button>
+                    <div class="modal-actions">
+                        <button type="submit" class="submit-btn">✅ Update Donation</button>
+                        <button type="button" class="cancel-btn" onclick="closeModal()">❌ Cancel</button>
+                    </div>
                 </form>
             </div>
         </div>
